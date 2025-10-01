@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Infographic Hiệu Suất Vận Hành TVH & VLG (W39-W40)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#003f5c] mb-2">Báo Cáo Hiệu Suất Vận Hành</h1>
+            <p class="text-xl md:text-2xl font-semibold text-[#58508d]">Tuần 39-40 | Khu vực Trà Vinh & Vĩnh Long (TVH & VLG)</p>
+        </header>
+
+        <section id="snapshot" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-8">Tổng Quan Hiệu Suất Tuần</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#ff6361]">
+                    <p class="text-lg font-medium text-gray-500">Sản Lượng Lấy Hàng (Pickup Done)</p>
+                    <p class="text-5xl font-extrabold text-[#ff6361] my-3">2,931</p>
+                    <p class="text-md font-semibold text-gray-700">đơn/ngày (🔻7.51% so với tuần trước)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#ffa600]">
+                    <p class="text-lg font-medium text-gray-500">Năng Suất Bền Vững (Productivity)</p>
+                    <p class="text-5xl font-extrabold text-[#ffa600] my-3">0%</p>
+                    <p class="text-md font-semibold text-gray-700">0/14 Hub đạt Target thực chất</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-8 border-[#bc5090]">
+                    <p class="text-lg font-medium text-gray-500">Tỉ Lệ Lỗi Khiếu Nại</p>
+                    <p class="text-5xl font-extrabold text-[#bc5090] my-3">26.5%</p>
+                    <p class="text-md font-semibold text-gray-700">do Hub/Rider gây ra (9/34 cases)</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="weaknesses" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">🚨 Khu Vực Cảnh Báo Đỏ</h2>
+            <p class="text-lg text-center text-gray-600 mb-10">Các vấn đề trọng yếu cần tập trung cải thiện ngay lập tức để tránh ảnh hưởng đến hiệu suất chung.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Thiếu Hụt Nhân Sự Rider</h3>
+                    <p class="text-gray-600 mb-4">Tổng yêu cầu là 298 nhưng chỉ có 284 Rider, thiếu hụt 14 người. Tình trạng thiếu nhân sự nghiêm trọng nhất tập trung ở các hub Trà Vinh 02, Trà Vinh 03, và Cầu Kè, ảnh hưởng trực tiếp đến năng suất.</p>
+                    <div class="chart-container h-64 md:h-72">
+                        <canvas id="riderGapChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Tỉ Lệ Hub Đạt Năng Suất (Thực Chất)</h3>
+                    <p class="text-gray-600 mb-4 font-bold text-[#ff6361]">CẢNH BÁO ĐỎ: 0/14 Hub đạt mục tiêu năng suất một cách bền vững. 2 Hub đạt chỉ số là do lý do không thực chất (thiếu Rider/tuyến mới), cho thấy GAP lớn trong hiệu suất vận hành cốt lõi.</p>
+                     <div class="chart-container h-64 md:h-72">
+                        <canvas id="productivityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Phân Bổ Lỗi Khiếu Nại</h3>
+                    <p class="text-gray-600 mb-4">Hơn một phần tư số khiếu nại được xác định là do lỗi từ phía vận hành (Hub/Rider). Các lỗi chủ yếu liên quan đến quy trình giao nhận hàng và các vi phạm nội quy, ảnh hưởng xấu đến trải nghiệm khách hàng.</p>
+                    <div class="chart-container h-64 md:h-72">
+                        <canvas id="complaintsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Nguyên Nhân Tồn Đọng COD</h3>
+                    <p class="text-gray-600 mb-4">Trong 11 trường hợp tồn đọng COD, lỗi hệ thống chiếm tỉ trọng đáng kể, theo sau là các lỗi vận hành như nộp sai ID hoặc sai sót từ đối tác. Điều này gây rủi ro về dòng tiền và sự tin tưởng của Rider.</p>
+                     <div class="chart-container h-64 md:h-72">
+                        <canvas id="codChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strengths" class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">✅ Điểm Sáng Cần Phát Huy</h2>
+            <p class="text-lg text-center text-gray-600 mb-10">Những thành tích tích cực là nền tảng để nhân rộng và tạo động lực cho toàn khu vực.</p>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                    <span class="text-5xl mb-3">📈</span>
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Tăng Trưởng Vượt Trội</h3>
+                    <p class="text-gray-600">Hub **Trà Ôn** là điểm sáng với mức tăng trưởng sản lượng ấn tượng **+5.33%** so với tuần trước, cho thấy tiềm năng phát triển và vận hành hiệu quả.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center">
+                     <span class="text-5xl mb-3">👥</span>
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Ổn Định Nhân Sự</h3>
+                    <p class="text-gray-600">Bốn hub lớn bao gồm **Càng Long, Cầu Ngang, Duyên Hải, và Trà Cú** đã tuyển đủ số lượng Rider theo chỉ tiêu, tạo nền tảng vững chắc cho việc duy trì chất lượng dịch vụ.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center text-center lg:col-span-1 md:col-span-2">
+                     <span class="text-5xl mb-3">👍</span>
+                    <h3 class="font-bold text-xl mb-1 text-[#003f5c]">Xử Lý Vấn Đề Nhanh</h3>
+                    <p class="text-gray-600">Các trường hợp tồn đọng COD do lỗi hệ thống hoặc sai sót vận hành đều đã được xử lý và duyệt nhanh chóng, thể hiện khả năng phản ứng tốt của đội ngũ.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="action-plan">
+            <h2 class="text-3xl font-bold text-center text-[#003f5c] mb-2">🎯 Kế Hoạch Hành Động Ưu Tiên</h2>
+            <p class="text-lg text-center text-gray-600 mb-10">Ba trọng tâm chính cần triển khai trong 2 tuần tới để giải quyết các vấn đề cốt lõi.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-8 border-[#bc5090]">
+                    <h3 class="text-2xl font-extrabold text-[#bc5090] mb-4">P1: Nâng Cao Chất Lượng</h3>
+                    <p class="text-gray-600 font-medium mb-4">Tập trung giảm thiểu lỗi vận hành và khiếu nại do Rider gây ra.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-[#bc5090] font-bold mr-2">➡️</span><span class="text-gray-700">Tổ chức đào tạo lại quy trình cho các hub có tỉ lệ lỗi cao.</span></li>
+                        <li class="flex items-start"><span class="text-[#bc5090] font-bold mr-2">➡️</span><span class="text-gray-700">Yêu cầu Rider/FTE vi phạm ký biên bản cam kết cải thiện.</span></li>
+                    </ul>
+                    <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200 text-center">
+                        <p class="text-sm text-gray-500">Mục tiêu</p>
+                        <p class="text-lg font-bold text-[#bc5090]">Giảm tỉ lệ lỗi khiếu nại &lt; 20%</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-8 border-[#ff6361]">
+                    <h3 class="text-2xl font-extrabold text-[#ff6361] mb-4">P2: Bù Đắp Nhân Sự</h3>
+                    <p class="text-gray-600 font-medium mb-4">Lấp đầy khoảng trống 14 Rider để đảm bảo năng suất.</p>
+                     <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-[#ff6361] font-bold mr-2">➡️</span><span class="text-gray-700">Đẩy mạnh tuyển dụng tại **Trà Vinh 02, Trà Vinh 03, Cầu Kè**.</span></li>
+                        <li class="flex items-start"><span class="text-[#ff6361] font-bold mr-2">➡️</span><span class="text-gray-700">Tối ưu quy trình On-Boarding để Rider mới nhanh chóng làm việc.</span></li>
+                    </ul>
+                    <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200 text-center">
+                        <p class="text-sm text-gray-500">Mục tiêu</p>
+                        <p class="text-lg font-bold text-[#ff6361]">Tuyển dụng đạt 100% yêu cầu</p>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-8 border-[#ffa600]">
+                    <h3 class="text-2xl font-extrabold text-[#ffa600] mb-4">P3: Ổn Định Tài Chính</h3>
+                     <p class="text-gray-600 font-medium mb-4">Xử lý dứt điểm các trường hợp Pending COD và theo dõi lỗi hệ thống.</p>
+                     <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-[#ffa600] font-bold mr-2">➡️</span><span class="text-gray-700">Làm việc với IT để khắc phục triệt để lỗi duyệt ticket tự động.</span></li>
+                        <li class="flex items-start"><span class="text-[#ffa600] font-bold mr-2">➡️</span><span class="text-gray-700">Đào tạo lại quy trình nộp COD cho Rider để tránh sai sót.</span></li>
+                    </ul>
+                    <div class="mt-6 pt-4 border-t-2 border-dashed border-gray-200 text-center">
+                        <p class="text-sm text-gray-500">Mục tiêu</p>
+                        <p class="text-lg font-bold text-[#ffa600]">0 Case Pending COD quá hạn D0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const brilliantBlues = {
+            darkBlue: '#003f5c',
+            purple: '#58508d',
+            magenta: '#bc5090',
+            coral: '#ff6361',
+            orange: '#ffa600',
+            lightGray: '#f1f5f9',
+        };
+
+        function wrapLabels(labels, maxWidth) {
+            return labels.map(label => {
+                if (typeof label === 'string' && label.length > maxWidth) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    words.forEach(word => {
+                        if ((currentLine + word).length > maxWidth) {
+                            lines.push(currentLine.trim());
+                            currentLine = '';
+                        }
+                        currentLine += word + ' ';
+                    });
+                    lines.push(currentLine.trim());
+                    return lines;
+                }
+                return label;
+            });
+        }
+        
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        };
+
+        new Chart(document.getElementById('riderGapChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Nhân Sự Rider'],
+                datasets: [{
+                    label: 'Thực Tế',
+                    data: [284],
+                    backgroundColor: brilliantBlues.purple,
+                    borderColor: brilliantBlues.purple,
+                    borderWidth: 1
+                }, {
+                    label: 'Yêu Cầu',
+                    data: [298],
+                    backgroundColor: brilliantBlues.lightGray,
+                    borderColor: brilliantBlues.coral,
+                    borderWidth: 2,
+                    borderDash: [5, 5]
+                }]
+            },
+            options: {
+                ...tooltipTitleCallback,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 320,
+                        title: { display: true, text: 'Số lượng Rider' }
+                    }
+                },
+                 plugins: {
+                    ...tooltipTitleCallback.plugins,
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('productivityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Hub Đạt Target Bền Vững (0 Hub)', 'Hub Không Đạt/Đạt Không Bền Vững (14 Hub)'],
+                datasets: [{
+                    data: [0, 14],
+                    backgroundColor: [brilliantBlues.orange, brilliantBlues.lightGray],
+                    borderColor: ['#ffffff'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...tooltipTitleCallback,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                 plugins: {
+                    ...tooltipTitleCallback.plugins,
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('complaintsChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Lỗi do Hub/Rider', 'Lỗi Khác'],
+                datasets: [{
+                    data: [9, 25],
+                    backgroundColor: [brilliantBlues.magenta, brilliantBlues.lightGray],
+                    borderColor: ['#ffffff'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...tooltipTitleCallback,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                 plugins: {
+                    ...tooltipTitleCallback.plugins,
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('codChart'), {
+            type: 'pie',
+            data: {
+                labels: wrapLabels(['Lỗi Hệ Thống', 'Nộp Sai ID', 'Đối Tác Nhầm Tiền', 'Lý Do Khác'], 16),
+                datasets: [{
+                    data: [3, 2, 2, 4],
+                    backgroundColor: [brilliantBlues.coral, brilliantBlues.purple, brilliantBlues.orange, brilliantBlues.lightGray],
+                    borderColor: ['#ffffff'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...tooltipTitleCallback,
+                maintainAspectRatio: false,
+                 plugins: {
+                    ...tooltipTitleCallback.plugins,
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
+'
